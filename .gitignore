@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.wrangler/
+*.log
+.env
+*.env
+.env.*
+*.pem
+*.key
+nym_doc_*.txt
+codex_*.md
+video_work/
+*.mp4
+probe/

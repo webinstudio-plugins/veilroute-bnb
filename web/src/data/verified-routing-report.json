@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-12-16T02:05:30.397Z",
+  "nodeVersion": "24.22.1",
+  "nymSdk": "@nymproject/mix-fetch@3.1.2 (@nymproject/mix-tunnel@0.3.7)",
+  "chain": "BNB Smart Chain Testnet (Chain ID 97)",
+  "tunnelSetupMs": 10627,
+  "coldFirstRequestMs": 6192,
+  "outboundFlows": [
+    {
+      "flow": "viem eth_blockNumber (BSC Testnet 97)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "flow": "viem eth_getBalance (BSC Testnet 97)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "flow": "viem eth_call BEP-20 totalSupply (USDCMock)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "flow": "ethers v6 eth_getCode via mixGetUrl (USDCMock)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "flow": "DeFiLlama BNB/USD Price Oracle",
+      "host": "coins.llama.fi",
+      "route": "mixnet",
+      "reason": ""
+    },
+    {
+      "flow": "Nym topology & exit discovery",
+      "host": "validator.nymtech.net",
+      "route": "clearnet",
+      "reason": "Required tunnel bootstrap: client fetches network topology before sending Sphinx packets."
+    },
+    {
+      "flow": "Nym entry gateway WebSocket",
+      "host": "wss://<entry-gateway>:9001",
+      "route": "clearnet",
+      "reason": "Carries Sphinx-encrypted mixnet packets; gateway sees client IP but never sees RPC or oracle destinations."
+    },
+    {
+      "flow": "Opt-in Direct Echo IP comparison",
+      "host": "api.ipify.org",
+      "route": "clearnet",
+      "reason": "User-triggered positive proof baseline only; strictly excluded from wallet/agent operational traffic."
+    }
+  ],
+  "sourceIpProof": {
+    "echoService": "https://api.ipify.org",
+    "mixnetExitIp": "213.218.160.12",
+    "directClientIpRedacted": "203.0.113.7 (redacted per Nym privacy checklist)",
+    "ipsDiffer": true,
+    "result": "PASS"
+  },
+  "bypassCheck": {
+    "mechanism": "Node.js v24 node:diagnostics_channel (net.client.socket) + Browser Fail-Closed Leak Guard + HTTP Content-Security-Policy connect-src",
+    "connections": [
+      {
+        "target": "validator.nymtech.net:443 (setup)",
+        "count": 3
+      },
+      {
+        "target": "nym-exit.no-node1.oceanus.li:9001 (setup)",
+        "count": 2
+      }
+    ],
+    "tunnelHosts": [
+      "validator.nymtech.net",
+      "nym-exit.no-node1.oceanus.li"
+    ],
+    "bypassHosts": [],
+    "result": "PASS",
+    "limits": "Node net.client.socket observes new TCP sockets on the main thread (tunnel hosts allowed after setup; reused keep-alive sockets and UDP do not appear). Browser enforcement uses HTTP Content-Security-Policy omitting routed hosts from connect-src plus runtime window.fetch and XMLHttpRequest Leak Guard."
+  },
+  "latency": [
+    {
+      "id": "viem_block",
+      "flow": "viem eth_blockNumber (BSC Testnet 97)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "mixnetMedianMs": 810,
+      "mixnetRunsMs": [
+        901,
+        632,
+        810
+      ],
+      "directMedianMs": 54,
+      "directRunsMs": [
+        188,
+        54,
+        52
+      ],
+      "sample": "148727931"
+    },
+    {
+      "id": "viem_balance",
+      "flow": "viem eth_getBalance (BSC Testnet 97)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "mixnetMedianMs": 723,
+      "mixnetRunsMs": [
+        614,
+        723,
+        755
+      ],
+      "directMedianMs": 49,
+      "directRunsMs": [
+        49,
+        53,
+        49
+      ],
+      "sample": "56871072825222588976203"
+    },
+    {
+      "id": "viem_call_erc20",
+      "flow": "viem eth_call BEP-20 totalSupply (USDCMock)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "mixnetMedianMs": 735,
+      "mixnetRunsMs": [
+        735,
+        970,
+        628
+      ],
+      "directMedianMs": 48,
+      "directRunsMs": [
+        50,
+        47,
+        48
+      ],
+      "sample": "11235720000000"
+    },
+    {
+      "id": "ethers_getcode",
+      "flow": "ethers v6 eth_getCode via mixGetUrl (USDCMock)",
+      "host": "bsc-testnet-dataseed.bnbchain.org",
+      "mixnetMedianMs": 2250,
+      "mixnetRunsMs": [
+        2250,
+        2532,
+        1699
+      ],
+      "directMedianMs": 72,
+      "directRunsMs": [
+        187,
+        60,
+        72
+      ],
+      "sample": "8966 hex chars"
+    },
+    {
+      "id": "defillama_bnb_price",
+      "flow": "DeFiLlama BNB/USD Price Oracle (HTTPS)",
+      "host": "coins.llama.fi",
+      "mixnetMedianMs": 998,
+      "mixnetRunsMs": [
+        6213,
+        537,
+        998
+      ],
+      "directMedianMs": 48,
+      "directRunsMs": [
+        143,
+        47,
+        48
+      ],
+      "sample": "$431.16"
+    }
+  ]
+}
