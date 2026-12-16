@@ -3,6 +3,8 @@
 **Network-Layer Private RPC, Testnet Burner Signer & Research Agent for BNB Smart Chain over the Nym 3-Hop Sphinx Mixnet**
 
 - **Live Production App:** https://veilroute-bnb.pages.dev
+- **Live Demo Video Pitch (2:40 · 1080p):** https://youtu.be/lItx2iQOhVo
+- **Product Announcement on X:** https://x.com/webinstudio/status/2133034675094638831
 - **Full Verified Routing Report:** [ROUTING_REPORT.md](./ROUTING_REPORT.md)
 - **Machine-Readable Audit Artifact:** [web/src/data/verified-routing-report.json](./web/src/data/verified-routing-report.json)
 - **Nym Mixnet SDK:** `@nymproject/mix-fetch@3.1.2` (`@nymproject/mix-tunnel@0.3.7` · Rust/WASM smolmix + Loopix Poisson cover traffic)
